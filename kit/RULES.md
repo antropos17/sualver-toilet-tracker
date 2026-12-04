@@ -2,7 +2,7 @@
 
 This is the rule each person keeps in their own global `~/.claude/CLAUDE.md`, so that their Claude marks in the tracker which goal it is working on. Installation and version check: steps 8 and 9 of «Adding another project» in `kit/README.md`.
 
-Placeholders: `{{PERSON}}` and `{{PERSON_NAME}}` are the person who installs it (`ruslan` / Руслан or `seymur` / Сеймур), `{{OTHER}}` and `{{OTHER_NAME}}` are the other one. When installing, also replace `<kit>` with the absolute path to the person's `kit` folder.
+Placeholders: `{{PERSON}}` and `{{PERSON_NAME}}` are the person who installs it (`ruslan` / Руслан), `{{OTHER}}` and `{{OTHER_NAME}}` are the other one. When installing, also replace `<kit>` with the absolute path to the person's `kit` folder.
 
 The same text is embedded in `tracker.html` (`<script id="rules-prompt">`, block «Правила для Claude» in the profile). After editing it here, copy it there too and raise the version in both places.
 

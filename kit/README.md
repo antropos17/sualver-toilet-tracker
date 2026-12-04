@@ -1,8 +1,10 @@
 # Tracker «Sualver.az + Туалет»
 
-Shared progress page for Руслан and Сеймур: https://antropos17.github.io/sualver-toilet-tracker/
+**The tracker is closed (4 Dec 2026).** `tracker.mjs` and `report.mjs` no longer write anything. The text below is kept for reference.
 
-The page is a static file on GitHub Pages (this repository, branch `main`). Data lives in Firestore (Firebase project `pyos-tracker`): anyone can read, only Руслан and Сеймур signed in with Google can write from the page. Claude writes with `kit/tracker.mjs` and a service account key, not with the Artifact tool.
+Progress page for Руслан: https://antropos17.github.io/sualver-toilet-tracker/
+
+The page is a static file on GitHub Pages (this repository, branch `main`). Data lives in Firestore (Firebase project `pyos-tracker`): anyone can read, only Руслан signed in with Google can write from the page. Claude writes with `kit/tracker.mjs` and a service account key, not with the Artifact tool.
 
 ## Setup on a machine (once)
 
@@ -69,7 +71,7 @@ Upload each file with `node "<kit>/tracker.mjs" upload-shot <file>`. It commits 
 
 ## Who is posting
 
-`.claude/tracker.local.json` (not committed) holds `{"person": "ruslan"}` or `{"person": "seymur"}`. If it is missing, ask the user once which of the two they are and create it.
+`.claude/tracker.local.json` (not committed) holds `{"person": "ruslan"}`. If it is missing, create it.
 
 On a machine that posts to Telegram it also holds the path to the bot: `{"person": "ruslan", "telegram": "X:/Туалет/telegram/bot/post.mjs"}`. The bot folder and its token are not in any repository; only Руслан decides who gets them.
 
@@ -133,12 +135,12 @@ To let Claude post stages for it from a repository:
      { "type": "command", "command": "node \"$CLAUDE_PROJECT_DIR/tools/tracker/report.mjs\" hook" } ] } ] } }
    ```
    and the lines `.claude/*.local.json` and `.claude/shots/` to `.gitignore`.
-5. Each person creates `.claude/tracker.local.json` with `{"person":"ruslan"}` or `{"person":"seymur"}`.
+5. Create `.claude/tracker.local.json` with `{"person":"ruslan"}`.
 6. Add this rule to the project's `CLAUDE.md`:
    ```markdown
    ## Progress tracker
 
-   Руслан and Сеймур follow this project on a shared tracker, and Claude posts every finished stage there. The protocol is in `tools/tracker/README.md`.
+   Руслан follows this project on a tracker, and Claude posts every finished stage there. The protocol is in `tools/tracker/README.md`.
 
    - Before starting a change that is visible on screen, take a "before" screenshot of the affected screen: `node tools/tracker/report.mjs shot <url> .claude/shots/<slug>-before.png`. After the change is verified, take the "after" shot of the same screen, size and state.
    - After a `git push` or a finished, verified stage, post the stage with both screenshots, its section and the change lines (`+` new, `~` changed, `!` fixed, `-` removed).
@@ -155,13 +157,3 @@ To let Claude post stages for it from a repository:
 4. Pasted into the person's Claude Code, the prompt clones the shared private repository (no access: stop, never create a new one), assesses it, and after a yes writes `projects/<key>` with `tracker.mjs add-project` (only if missing, with `--show <card id>`), goals (`tracker.mjs add-goal`) and one assessment post (`tracker.mjs stage`). Then it installs this kit as in «Adding another project».
 
 The template is embedded in `tracker.html` (`<script id="claim-prompt">`); after editing `kit/CLAIM-PROMPT.md`, copy it there too.
-
-### Second person (Сеймур)
-
-Claude writes to Firestore with the service account key (see «Setup on a machine»), so it works from any Claude account. On the page Сеймур presses «Войти через Google» with his Google account; the page knows him by that email (the email list lives only in the Firestore rules and a private `members` collection, not in this repository). Screenshots need write access to this repository (`upload-shot`).
-
-Needed on the machine: Node 18+, `npm install` in `kit`, the key file, `gh` signed in (`gh auth login`).
-
-The fastest setup is the ready prompt in `kit/SEYMUR-PROMPT.md` of https://github.com/antropos17/sualver-toilet-tracker: paste it into Claude Code. It checks the tools, asks where the projects live, clones this repository, asks about each project separately (showcase, GitHub, tracker) and installs steps 2 to 9 in the chosen repositories. New repositories, publishing and setup commits happen only after a yes; posting after each push is automatic.
-
-In a stage, `group` must be one of the section ids of that project (`projects/<key>.groups`, ids look like `g1`, `g2`); an unknown id lands in «Другое». A project removed with «Убрать проект» is only hidden (`archived: true`): its posts stay in the feed and keep their colour.

@@ -37,10 +37,10 @@ const pos = argv.filter((x, i) => !x.startsWith("--") && !(argv[i - 1] || "").ma
 const [cmd, ...rest] = pos;
 const PFX = process.env.TRACKER_COLLECTION_PREFIX || "";
 const C = (name) => PFX + name;
-const PEOPLE = ["ruslan", "seymur"];
+const PEOPLE = ["ruslan"];
 const now = Date.now();
 const die = (m) => { console.error("Ошибка: " + m); process.exit(1); };
-const person = () => { const p = opt("--person"); if (!PEOPLE.includes(p)) die("нужен --person ruslan или --person seymur"); return p; };
+const person = () => { const p = opt("--person"); if (!PEOPLE.includes(p)) die("нужен --person ruslan"); return p; };
 
 let db;
 const getDb = () => (db ||= openDb());
@@ -64,6 +64,9 @@ async function goal(id) {
 const links = (p) => [p.repo ? "GitHub https://github.com/" + p.repo + (p.repoPrivate ? " (закрытый, не показывается)" : "") : "", p.demo ? "Играть " + p.demo : ""].filter(Boolean).join(" · ");
 const linksLine = (p) => "Ссылки: " + (links(p) || "нет");
 const ev = (type, g, p, at, suffix = "") => ["set", "events", `e-${at}-${g.id}${suffix}`, { type, goalId: g.id, title: g.title, project: g.project, person: p, via: "claude", at }];
+
+// Трекер закрыт 04.12.2026: записи в базу больше не делаются.
+if (cmd) die("трекер закрыт, записи больше не принимаются");
 
 const commands = {
   async goals([project]) {
@@ -164,7 +167,7 @@ const commands = {
     const id = rec.id || path.basename(file, ".json");
     const data = { ...rec };
     for (const k of ["id", "groupName", "goalTitles"]) delete data[k]; // локальные поля для Telegram, в базу не идут
-    if (!PEOPLE.includes(data.person)) die("в записи нужен person: ruslan или seymur");
+    if (!PEOPLE.includes(data.person)) die("в записи нужен person: ruslan");
     if (!data.project || !data.title) die("в записи нужны project и title");
     data.createdAt ??= now; data.goalIds ??= []; data.shots ??= []; data.visual ??= data.shots.length > 0; data.via ??= "claude";
     for (const s of data.shots) if (!/^[\w.-]+\.(png|jpe?g|webp)$/i.test(s.id || "")) die(`shots[].id должен быть именем файла в shots/ (сначала upload-shot): ${s.id}`);

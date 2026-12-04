@@ -1,19 +1,5 @@
 {
  "claims": {
-  "kus__seymur": {
-   "active": true,
-   "at": 1795557481306,
-   "author": "u_seymur",
-   "person": "seymur",
-   "project": "kus"
-  },
-  "voxel-boxing__seymur": {
-   "active": true,
-   "at": 1795556465217,
-   "author": "u_seymur",
-   "person": "seymur",
-   "project": "voxel-boxing"
-  },
   "ztm-slot__ruslan": {
    "active": false,
    "at": 1795486150579,
@@ -23,26 +9,12 @@
   }
  },
  "comments": {
-  "13rvc801lcywirp5ejhr": {
-   "at": 1795555315184,
-   "author": "u_seymur",
-   "person": "",
-   "target": "profile:seymur",
-   "text": "пупырка"
-  },
   "21mhluae4lgcfx2tq0ei": {
    "at": 1795223173752,
    "author": "u_ruslan",
    "person": "ruslan",
    "target": "update:sual-ruslan-a1eb929",
    "text": "ввв"
-  },
-  "4nf5qavjxwx6p5w4ad0o": {
-   "at": 1795558017959,
-   "author": "u_seymur",
-   "person": "seymur",
-   "target": "update:u-qaqas-clean-plate",
-   "text": "Ролики уже выставляешь?"
   },
   "635pcc2fq4fhi38el2pt": {
    "at": 1795556584524,
@@ -1801,11 +1773,6 @@
    "avatar": "b34c18f3ba300a6fbefa576b25789e4f.jpg",
    "name": "Руслан",
    "userId": "u_ruslan"
-  },
-  "seymur": {
-   "avatar": "d46b0e880d266fc1b2d4f48ad5195321.jpg",
-   "name": "Сеймур",
-   "userId": "u_seymur"
   }
  },
  "projects": {
@@ -2207,54 +2174,6 @@
   }
  },
  "updates": {
-  "5pinvppvt35cc95e8zls": {
-   "author": "u_seymur",
-   "commits": [],
-   "createdAt": 1795557481306,
-   "goalIds": [],
-   "items": [
-    "Проект: Руслан"
-   ],
-   "kind": "claim",
-   "person": "seymur",
-   "pname": "Кусь",
-   "project": "kus",
-   "shots": [
-    {
-     "id": "269dfb8fcf9b4fc04e8e6a380a269b23.jpg",
-     "pair": 0,
-     "role": "after"
-    }
-   ],
-   "show": "kus",
-   "title": "Взялся за «Кусь»",
-   "via": "hand",
-   "visual": true
-  },
-  "sagvfoe1ocm1dtdn0zfl": {
-   "author": "u_seymur",
-   "commits": [],
-   "createdAt": 1795556465217,
-   "goalIds": [],
-   "items": [
-    "Проект: Руслан"
-   ],
-   "kind": "claim",
-   "person": "seymur",
-   "pname": "Voxel Boxing",
-   "project": "voxel-boxing",
-   "shots": [
-    {
-     "id": "3695b066a0bb00748f6f9496762a962a.jpg",
-     "pair": 0,
-     "role": "after"
-    }
-   ],
-   "show": "voxel-boxing",
-   "title": "Взялся за «Voxel Boxing»",
-   "via": "hand",
-   "visual": true
-  },
   "sual-ruslan-34b4bd3": {
    "branch": "work/sualver-next",
    "commits": [

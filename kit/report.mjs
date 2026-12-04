@@ -234,6 +234,8 @@ async function readStdin() {
 }
 
 const [cmd, ...rest] = process.argv.slice(2);
+// Трекер закрыт 04.12.2026: хук и команды молча выходят, чтобы не мешать git push.
+if (cmd) { console.error("Трекер закрыт, отчёт не создаётся."); process.exit(0); }
 const opt = (name) => { const i = rest.indexOf(name); return i >= 0 ? rest[i + 1] : undefined; };
 
 if (cmd === "draft") {
@@ -260,7 +262,7 @@ if (cmd === "draft") {
     "If the change is visible on screen, the update needs a before and an after screenshot of the same screen (README, section Screenshots). Take the after shot now with `node tools/tracker/report.mjs shot`.",
     `Draft with real numbers from this session's logs: ${file}`,
     summary(d),
-    d.person ? "" : "Person is not set: ask the user whether they are Руслан or Сеймур and write {\"person\":\"ruslan\"} or {\"person\":\"seymur\"} to .claude/tracker.local.json, then run the draft again.",
+    d.person ? "" : "Person is not set: write {\"person\":\"ruslan\"} to .claude/tracker.local.json, then run the draft again.",
   ].filter(Boolean).join("\n");
   process.stdout.write(JSON.stringify({ hookSpecificOutput: { hookEventName: "PostToolUse", additionalContext: context } }));
 } else if (cmd === "shot") {
